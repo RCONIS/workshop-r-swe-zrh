@@ -1,5 +1,5 @@
-subtitle: "`openstatsware` Workshop: Good Software Engineering Practice for R Packages"
-date: "2024-04-18"
+subtitle: "`openstatsware` short course: Good Software Engineering Practice for R Packages"
+date: "2025-08-24"
 date-format: long
 tags: [R, Package]
 license: 'CC BY-SA'
@@ -14,6 +14,8 @@ format:
     code-line-numbers: true
     mouse-wheel: false
     link-external-newwindow: true
+    mermaid:
+      theme: neutral
     footer: 'Good Software Engineering Practice for R Packages - [Home](../index.html "GSWEP4R Workshop") | [Slides](../listing.html "Overview of all slides") | [License](http://creativecommons.org/licenses/by-sa/4.0/ "License: CC BY-SA 4.0")'
 lang: en
 editor:

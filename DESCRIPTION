@@ -1,5 +1,5 @@
 Package: workshop.gswep
-Version: 0.1.0.9000
+Version: 0.1.1.9000
 Depends:
   tidyverse,
   tidygraph,
@@ -8,4 +8,5 @@ Depends:
   emoji,
   knitr,
   testthat,
-  checkmate
+  checkmate,
+  rhub

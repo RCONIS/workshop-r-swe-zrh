@@ -1,14 +1,67 @@
 ---
 title: "1 Introduction"
-description: "Introduction and outline of program.</br>[Photo CC0 by Mabel Amber on pexels.com]{.copyright}"
+description: "Introduction and outline of program</br>[Photo CC0 by Mabel Amber on pexels.com]{.copyright}"
 image: thumbnails/hello.jpg
+author: Audrey Yeo T. Y.
 ---
 
 ## Disclaimer
 
-</br></br></br>
+{{< include _disclaimer.qmd >}}
 
-*Any opinions expressed in this presentation and on the following slides are solely those of the presenter and not necessarily those of their employers.*
+
+## Welcome to GSWEP4R at ISCB46!
+
+\
+\
+
+_We have an open source spirit here. Please sit with someone you do not already know._
+
+
+\
+\
+
+
+Be Curious. Be Respectful. Be Kind.
+
+## Audrey
+
+::: columns
+::: {.column width="30%"}
+![](resources/audrey.jpg)
+:::
+::: {.column width="70%"}
+-   M Sci Biostatistics (Zurich), M Nursing (Sydney)
+-   Currently : Founder of [Finc-Research](https://finc-research.com)
+-   Previously : Master Thesis in Longitudinal Cluster Analysis, Biostatistician at Roche for 4 years, Paeds / Onc RN from Melbourne, Australia
+-   Lead developer of `phase1b` package, Bayesian Framework for Clinical Trials and
+    `openstatsware` member
+-   Enjoys developing statistical software, especially writing tests
+-   Connect on
+    [`r fontawesome::fa("linkedin")`](https://www.linkedin.com/in/audreyyeo8000/)
+    [`r fontawesome::fa("github")`](https://github.com/audreyyeocH)
+    [`r fontawesome::fa("globe")`](https://www.finc-research.com)
+:::
+:::
+
+## Alessandro
+
+::: columns
+::: {.column width="30%"}
+![](resources/alessandro.jpg)
+:::
+
+::: {.column width="70%"}
+-   Ph.D. in Biostatistics from the University of Leicester with a thesis on hierarchical modelling (longitudinal, survival)
+-   Currently a biostatistician at [Red Door Analytics AB](https://reddooranalytics.se/) in Stockholm, Sweden since November 2022
+-   Previously: post-doc researcher and biostatistician at Karolinska Institutet, Stockholm, Sweden
+-   Maintainer of multiple R packages on CRAN, contributor to several other, co-chair of the `openstatsware` working group
+-   Connect on
+    [`r fontawesome::fa("linkedin")`](https://www.linkedin.com/in/ellessenne)
+    [`r fontawesome::fa("github")`](https://www.github.com/ellessenne)
+    [`r fontawesome::fa("globe")`](https://www.ellessenne.xyz/)
+:::
+:::
 
 ## Daniel
 
@@ -34,10 +87,10 @@ image: thumbnails/hello.jpg
 ::: columns
 ::: {.column width="70%"}
 - [openstatsware.org](https://openstatsware.org)
-- Since: 19 August 2022 - almost 2 years now!
+- Since: 19 August 2022 - already 3 years now!
 - Where: American Statistical Association (ASA) Biopharmaceutical Section (BIOP), European Federation of Statisticians in the Pharmaceutical Industry (EFSPI)
-- Who: Currently more than 50 statisticians from more than 30 organizations
-- What: Engineer packages and spread best practices
+- Who: Currently more than 60 statisticians from more than 30 organizations
+- What: Engineer packages and promote best practices
 :::
 
 ::: {.column width="30%"}
@@ -53,39 +106,22 @@ image: thumbnails/hello.jpg
 -   Learn & apply fundamentals of quality control for R `r fontawesome::fa("cube")`
 -   Get crash-course in version control and modern collaboration techniques on GitHub.com
 -   Learn how to make an R `r fontawesome::fa("cube")` available to others
--   Optimize your R code for correctness and speed
--   Learn how to approach the design and modularity of Shiny apps and how to test them
 
-## Program outline: Day 1
+## Program outline
 
 ```{r}
 #| echo: false
 #| style: font-size:0.8em!important;
 readr::read_csv("resources/program.csv", col_types = "cc") |>
-  dplyr::filter(day == "1") |> 
-  dplyr::select(- day) |> 
-  knitr::kable(col.names = c("", ""))
-```
-
-## Program outline: Day 2
-
-```{r}
-#| echo: false
-#| style: font-size:0.8em!important;
-readr::read_csv("resources/program.csv", col_types = "cc") |>
-  dplyr::filter(day == "2") |> 
-  dplyr::select(- day) |> 
-  knitr::kable(col.names = c("", ""))
+    knitr::kable(col.names = c("", ""))
 ```
 
 ## House-keeping
 
--   Course website at [RCONIS.github.io/workshop-r-swe-zrh](https://RCONIS.github.io/workshop-r-swe-zrh)
+-   Course website at [openstatsware.github.io/shortcourse-iscb2025](https://openstatsware.github.io/shortcourse-iscb2025)
     -   all slides
-    -   sources available at [github.com/RCONIS/workshop-r-swe-zrh](https://github.com/RCONIS/workshop-r-swe-zrh)
+    -   sources available at [github.com/openstatsware/shortcourse-iscb2025](https://github.com/openstatsware/shortcourse-iscb2025)
     -   all materials CC-BY-SA 4.0
--   We offer a [gitter chat channel](https://matrix.to/#/#workshop-r-swe_community:gitter.im)
-    -   use to ask your peers questions
 
 ## What you will need
 
@@ -99,7 +135,7 @@ readr::read_csv("resources/program.csv", col_types = "cc") |>
 
 ## Speed intros and what would you like to learn?
 
-- Name? `r emoji::emoji("face")`
+- Name? `r emoji::emoji("earth")`
 - Organization? `r emoji::emoji("office")`
 - Motivation for this workshop/ what would you like to learn `r emoji::emoji("brain")`
 - Favorite food? `r emoji::emoji("food")`
@@ -108,22 +144,22 @@ readr::read_csv("resources/program.csv", col_types = "cc") |>
 ## What do we mean by GSWEP4R\*?
 
 ::: aside
-\* Good Software Engineering Practice for R
+\* Good Software Engineering Practice for R Packages
 :::
 
 -   Applying concept of "Good XYZ Practice" to SWE with R
--   Improve **quality** and **longevity** of R code/packages  
+-   Improve **quality** and **longevity** of R code/packages
 -   Not a universal standard; we share our perspectives
 -   Collection of best practices
 -   Do not reinvent the wheel: learn from the community
 
 ## Why care about GSWEP4R?
 
--   R is one of the most successfull statistical programming languages
+-   R is one of the most successful statistical programming languages
 -   R is a powerful yet complex *ecosystem*
     -   Core component: R packages
-    -   Mature analysts: users & contributors
-    -   Deep understanding crucial, even to just assess quality
+    -   Mature user & contributor community
+    -   Where deeper understanding is crucial, even to just assess quality
 -   Analyses increasingly require complex scripts/programs
 -   The concepts are applicable to other languages, too (Python, Julia, etc.)
 
@@ -138,67 +174,85 @@ readr::read_csv("resources/program.csv", col_types = "cc") |>
 7.  Version your code
 8.  Share as 'bundle'
 
+_Be aware that starting small is also learning a new set of vocabulary. Engineering terms are active, and specific. We're here to bring you along!_
+
 $\leadsto$ R package
 
 ## The R package ecosystem - huge success
 
 ```{r cran-pkg-network, echo=FALSE}
-if (!file.exists("resources/pkg_graph.png")) { # primitive caching
-  library(tidyverse)
-  local({
-    r <- getOption("repos")
-    r["CRAN"] <- "https://cloud.r-project.org"
-    options(repos = r)
-  })
-  # get pkg cumulative downloads from last month
-  db <- tools::CRAN_package_db()
-  tbl_dl_ <- db %>%
-      group_by(chunk = row_number() %/% 100) %>% # chunk to comply with API limit
-      nest() %>%
-      mutate(
-          res = purrr::map2(
-              data, chunk,
-              function(data, id) {
-                  cranlogs::cran_downloads(data$Package, when = "last-month") %>%
-                      group_by(package) %>%
-                      summarize(count = sum(count))
-              }
-          )
-      ) %>%
-      ungroup() %>%
-      select(res) %>%
-      unnest(res) %>%
-      distinct()
-  tbl_dl <- filter(tbl_dl_, count >= 10000L, !is.na(count))
-  tbl_deps <- tools::package_dependencies(
+if (!file.exists("resources/pkg_graph.png")) {
+    # primitive caching
+    library(tidyverse)
+    local({
+        r <- getOption("repos")
+        r["CRAN"] <- "https://cloud.r-project.org"
+        options(repos = r)
+    })
+    # get pkg cumulative downloads from last month
+    db <- tools::CRAN_package_db()
+    tbl_dl_ <- db %>%
+        group_by(chunk = row_number() %/% 100) %>% # chunk to comply with API limit
+        nest() %>%
+        mutate(
+            res = purrr::map2(
+                data,
+                chunk,
+                function(data, id) {
+                    cranlogs::cran_downloads(
+                        data$Package,
+                        when = "last-month"
+                    ) %>%
+                        group_by(package) %>%
+                        summarize(count = sum(count))
+                }
+            )
+        ) %>%
+        ungroup() %>%
+        select(res) %>%
+        unnest(res) %>%
+        distinct()
+    tbl_dl <- filter(tbl_dl_, count >= 10000L, !is.na(count))
+    tbl_deps <- tools::package_dependencies(
         tbl_dl$package,
         which = c("Imports", "Depends", "LinkingTo")
-      ) %>%
-      enframe(name = "from", value = "to") %>%
-      unnest(to)
-  grph_deps <- tidygraph::as_tbl_graph(tbl_deps) %>%
-    left_join(
-      tbl_dl_,
-      by = c(name = "package")
     ) %>%
-    filter(!is.na(count)) # remove base packages
-  plt <- ggraph::ggraph(grph_deps, layout = "linear", circular = TRUE) +
-      ggraph::geom_edge_link(alpha = .033) +
-      ggraph::geom_node_label(
-          aes(label = if_else(count > quantile(count, 0.975, na.rm = TRUE), name, NA_character_)),
-          repel = TRUE
-      ) +
-      ggraph::theme_graph()
-  ggsave("resources/pkg_graph.png", plot = plt, width = 8, height = 8/1.61, dpi = 300)
+        enframe(name = "from", value = "to") %>%
+        unnest(to)
+    grph_deps <- tidygraph::as_tbl_graph(tbl_deps) %>%
+        left_join(
+            tbl_dl_,
+            by = c(name = "package")
+        ) %>%
+        filter(!is.na(count)) # remove base packages
+    plt <- ggraph::ggraph(grph_deps, layout = "linear", circular = TRUE) +
+        ggraph::geom_edge_link(alpha = .033) +
+        ggraph::geom_node_label(
+            aes(
+                label = if_else(
+                    count > quantile(count, 0.975, na.rm = TRUE),
+                    name,
+                    NA_character_
+                )
+            ),
+            repel = TRUE
+        ) +
+        ggraph::theme_graph()
+    ggsave(
+        "resources/pkg_graph.png",
+        plot = plt,
+        width = 8,
+        height = 8 / 1.61,
+        dpi = 300
+    )
 }
 knitr::include_graphics("resources/pkg_graph.png")
 ```
 
 ##  {background-iframe="https://pharmaverse.org/" background-interactive="true"}
 
-## Pharma perspective: GxP + R `r fontawesome::fa("cube")` = `r fontawesome::fa("heart")`
+## Pharma perspective: GxP + `r fontawesome::fa("earth")` R `r fontawesome::fa("cube")` = `r fontawesome::fa("heart")`
 
--   Core infrastructure packages only through industry
 -   Quality, burden sharing: open-source [pharmaverse](https://pharmaverse.org/) and [openstatsware](https://openstatsware.org)
 -   Open methodological packages can de-risk innovative methods
 -   R packages make (statistical/methodological) code
@@ -207,18 +261,22 @@ knitr::include_graphics("resources/pkg_graph.png")
     -   shareable
     -   easier to document
 
-# Question, Comments?
+# Extra motivation for today's course:
 
-# License information
+check out the [diversity alliance hackathon on Sep 30](https://www.linkedin.com/posts/open-source-in-pharma_diversity-alliance-hackathon-rpharma-activity-7355688433186422784-XDpd/?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAm-hUYBK6599wxUyoAYIPTNW2hexCikETs) and see if you can apply today's learned skills there!
 
-- Creators (initial authors): 
-  Daniel Sabanes Bove 
-  [`r fontawesome::fa("github")`](https://github.com/danielinteractive/) 
+# Question, comments?
+
+# License information {.smaller}
+
+- Creators (initial authors):
+  Daniel Sabanés Bové
+  [`r fontawesome::fa("github")`](https://github.com/danielinteractive/)
   [`r fontawesome::fa("linkedin")`](https://www.linkedin.com/in/danielsabanesbove/),
-  Friedrich Pahlke [`r fontawesome::fa("github")`](https://github.com/fpahlke/) 
+  Friedrich Pahlke [`r fontawesome::fa("github")`](https://github.com/fpahlke/)
   [`r fontawesome::fa("linkedin")`](https://www.linkedin.com/in/pahlke/),
-  Kevin Kunzmann 
-  [`r fontawesome::fa("github")`](https://github.com/kkmann/) 
+  Kevin Kunzmann
+  [`r fontawesome::fa("github")`](https://github.com/kkmann/)
   [`r fontawesome::fa("linkedin")`](https://www.linkedin.com/in/kevin-kunzmann-6486a11bb/),
   Andrew Bean
   [`r fontawesome::fa("github")`](https://github.com/andrew-bean)
@@ -230,4 +288,12 @@ knitr::include_graphics("resources/pkg_graph.png")
   [`r fontawesome::fa("github")`](https://github.com/philboileau)
   [`r fontawesome::fa("linkedin")`](https://www.linkedin.com/in/philippe-boileau-773270205/)
   [`r fontawesome::fa("globe")`](https://pboileau.ca/)
+- In the current version, changes were done by (later authors):
+  Audrey Yeo Te-ying
+  [`r fontawesome::fa("linkedin")`](https://www.linkedin.com/in/audreyyeo8000/)
+  [`r fontawesome::fa("github")`](https://github.com/audreyyeocH)
+  Alessandro Gasparini
+  [`r fontawesome::fa("linkedin")`](https://www.linkedin.com/in/ellessenne)
+  [`r fontawesome::fa("github")`](https://www.github.com/ellessenne)
+
 {{< include _license_footer.qmd >}}

@@ -1,29 +1,129 @@
 ---
-title: "4 Ensuring Quality"
-description: "Package quality + exercise<br/>[Photo CC0 by Pixabay on pexels.com]{.copyright}"
+title: "3 Ensuring Quality"
+description: "Package quality + practical"
 image: thumbnails/quality.jpg
+author: Daniel Sabanés Bové
 ---
 
-# Apply Clean Code Rules
+## Disclaimer
 
-![[Photo CC0 by Markus Spiske on
-pexels.com]{.copyright}](thumbnails/code_view.jpg){fig-align="center"}
+{{< include _disclaimer.qmd >}}
 
-## Why is Clean Code important?
+# Quality by design: recommended workflow
 
--   **Maintainability**: The code is readable and understandable and has a
-    reduced complexity, i.e., it's easier to fix bugs
--   **Extensibility**: The architecture is simpler, cleaner, and more
-    expressive, i.e., it's easier to extend the capabilities and the risk of
-    introducing bugs is reduced
--   **Performance**: The code often runs faster, uses less memory, or is easier
-    to optimize
+![[Photo CC0 by Kateryna Babaieva on pexels.com]{.copyright}](thumbnails/workflow3.jpg){fig-align="center"}
 
-## Example: Clean Code Rules - Step by Step
+# Suggestion for a high quality workflow
+
+1.  Idea
+2.  Design docs
+3.  R package programming (see the previous section)
+4.  Quality check (see this section)
+5.  Publication (see later today)
+6.  Use in production
+
+## Example - step 1: idea
+
+Let's assume that you used some lines of code to create simulated data in multiple projects:
+
+```{r, echo = TRUE}
+dat <- data.frame(
+    group = c(rep(1, 50), rep(2, 50)),
+    values = c(
+        rnorm(n = 50, mean = 8, sd = 12),
+        rnorm(n = 50, mean = 14, sd = 11)
+    )
+)
+```
+
+Idea: put the code into a package
+
+## Example - step 2: design docs
+
+1.  Describe the purpose and scope of the package
+2.  Analyse and describe the requirements in clear and simple terms ("prose")
+
+| Obligation level | Key word[^2]     | Description    |
+|------------------|:-----------------|----------------|
+| Duty             | must[^9]         | "must have"    |
+| Desire           | should           | "nice to have" |
+| Intention        | may              | "optional"     |
+
+3.  Create prototype code (if not already done)
+
+[^2]: [Rupp, C., & SOPHISTen, die. (2009). Requirements-Engineering und
+    -Management: Professionelle, iterative Anforderungsanalyse für die Praxis
+    (5. Ed.). Carl Hanser Verlag GmbH & Co. KG.](https://amzn.to/3DdwiBe)
+[^9]: [Shall and must - plainlanguage.gov](https://www.plainlanguage.gov/guidelines/conversational/shall-and-must/)
+
+## Example - step 2: design docs
+
+**Purpose and Scope**
+
+The R package *simulatr* is intended to enable the creation of reproducible fake data.
+
+**Package Requirements**
+
+*simulatr* **must** provide a function to generate normal distributed random data for two independent groups.
+The function **must** allow flexible definition of sample size per group, mean per group, standard deviation per group.
+The reproducibility of the simulated data **must** be ensured via an optional seed.
+It **should** be possible to print the function result.
+The package **may** also facilitate graphical presentation of the simulated data.
+
+## Example - step 2: design docs
+
+::: columns
+::: {.column width="45%"}
+Useful formats / tools for design docs:
+
+-   [R Markdown](https://rmarkdown.rstudio.com)[^3] (\*.Rmd)
+-   [Quarto](https://quarto.org)^1^ (\*.qmd)
+-   [Overleaf](https://www.overleaf.com)[^4]
+-   [draw.io](http://draw.io)[^5]
+:::
+
+::: {.column width="55%"}
+::: text-align-center
+UML Diagram
+:::
+
+![](resources/simulatr.png){fig-align="right" width="95%"}
+:::
+:::
+
+[^3]: Based on
+    [Markdown](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet),
+    the easy-to-use markup language
+
+[^4]: The easy to use, online, collaborative LaTeX editor
+
+[^5]: A picture is worth a thousand words
+
+## Example - step 3: packaging
+
+**R package programming**
+
+1.  Create basic package project (see previous section)
+2.  C&P existing R scripts (one-off scripts, prototype functions) and apply clean code rules (see next section!)
+3.  Create R generic functions
+4.  Document all functions
+
+# Apply clean code rules
+
+![](thumbnails/code_view.jpg){fig-align="center"}
+
+## Why is clean code important?
+
+-   **Maintainability**: The code is readable and understandable and has a reduced complexity, i.e., it's easier to fix bugs
+-   **Extensibility**: The architecture is simpler, cleaner, and more expressive, i.e., it's easier to extend the capabilities and the risk of introducing bugs is reduced
+-   **Performance**: The code often runs faster, uses less memory, or is easier to optimize
+
+## Example: clean code rules - step by step
 
 This script breaks all common clean code rules:
 
 ```{r, echo = TRUE}
+# fmt: skip
 y=function(x){
   s1=0
   for(v1 in x){s1=s1+v1}
@@ -47,6 +147,7 @@ We now refactor it by applying clean code rules...
 ::: columns
 ::: {.column width="50%"}
 ```{r, echo = TRUE}
+# fmt: skip
 y=function(x){
   s1=0
   for(v1 in x){s1=s1+v1}
@@ -71,6 +172,7 @@ descriptive and meaningful?
 ## Example: CCR#1
 
 ```{r, echo = TRUE, eval = FALSE}
+# fmt: skip
 getMeanAndMedian=function(x){
     sum1=0
     for(value in x){sum1=sum1+value}
@@ -121,8 +223,7 @@ getMeanAndMedian <- function(x) {
 ::: {.column width="32%"}
 CCR#2 **Formatting** [{{< fa circle-check size=1x >}}]{.green}
 
-CCR#3 **Simplicity**: Did you keep the code as simple and straightforward as
-possible, i.e., did you avoid unnecessary complexity
+CCR#3 **Simplicity**: Did you keep the code as simple and straightforward as possible, i.e., did you avoid unnecessary complexity
 [{{< fa circle-question size=1x >}}]{.red}
 :::
 :::
@@ -131,10 +232,8 @@ possible, i.e., did you avoid unnecessary complexity
 
 Note:
 
--   From the **Simplicity** rule also follows that large source files should be
-    split into multiple files
--   General guideline: keeping the number of lines to less than 1,000 lines per
-    file can help maintain code readability and manageability
+-   From the **Simplicity** rule also follows that large source files should be split into multiple files
+-   General guideline: keeping the number of lines to less than 1,000 lines per file can help maintain code readability and manageability
 
 ## Example: CCR#3
 
@@ -153,8 +252,7 @@ getMeanAndMedian <- function(x) {
 
 CCR#3 **Simplicity** [{{< fa circle-check size=1x >}}]{.green}
 
-CCR#4 **Single Responsibility Principle (SRP)**: does each function have only a single,
-well-defined purpose [{{< fa circle-question size=1x >}}]{.red}
+CCR#4 **Single Responsibility Principle (SRP)**: does each function have only a single, well-defined purpose [{{< fa circle-question size=1x >}}]{.red}
 
 ## Example: CCR#4
 
@@ -179,8 +277,7 @@ getMedian <- function(x) {
 CCR#4 **Single Responsibility Principle (SRP)**
 [{{< fa circle-check size=1x >}}]{.green}
 
-CCR#5 **Don't Repeat Yourself (DRY)**: Did you avoid duplication of code, either
-by reusing existing code or creating functions
+CCR#5 **Don't Repeat Yourself (DRY)**: Did you avoid duplication of code, either by reusing existing code or creating functions
 [{{< fa circle-question size=1x >}}]{.red}
 
 ## Example: CCR#5
@@ -232,8 +329,7 @@ getMedian <- function(x) {
 
 CCR#5 **Don't Repeat Yourself (DRY)** [{{< fa circle-check size=1x >}}]{.green}
 
-CCR#6 **Comments**: Did you use comments to explain the purpose of code blocks
-and to clarify complex logic [{{< fa circle-question size=1x >}}]{.red}
+CCR#6 **Comments**: Did you use comments to explain the purpose of code blocks and to clarify complex logic [{{< fa circle-question size=1x >}}]{.red}
 
 ## Example: CCR#6
 
@@ -247,7 +343,7 @@ getMean <- function(x) {
     sum(x) / length(x)
 }
 
-# returns TRUE if the length of x is 
+# returns TRUE if the length of x is
 # an even number; FALSE otherwise
 isLengthAnEvenNumber <- function(x) {
     length(x) %% 2 == 0
@@ -257,7 +353,7 @@ isLengthAnEvenNumber <- function(x) {
 getMedian <- function(x) {
     centerIndices <- ceiling(length(x) / 2)
     if (isLengthAnEvenNumber(x)) {
-        centerIndices <- c(centerIndices, 
+        centerIndices <- c(centerIndices,
              centerIndices + 1)
     }
     getMean(x[centerIndices])
@@ -268,8 +364,7 @@ getMedian <- function(x) {
 ::: {.column width="40%"}
 CCR#6 **Comments** [{{< fa circle-check size=1x >}}]{.green}
 
-CCR#7 **Error Handling**: Did you include error handling code to gracefully
-handle exceptions and unexpected situations
+CCR#7 **Error Handling**: Did you include error handling code to gracefully handle exceptions and unexpected situations
 [{{< fa circle-question size=1x >}}]{.red}
 
 ```{r, echo = TRUE, eval = FALSE}
@@ -284,7 +379,7 @@ getMean(c("a", "b", "c"))
 ## Example: CCR#7
 
 ```{r, echo = TRUE, eval = FALSE}
-#| code-line-numbers: "3,9,15"
+#| code-line-numbers: "3,8,13"
 #| style: font-size:0.9em!important;
 #' returns the mean of x
 getMean <- function(x) {
@@ -303,60 +398,47 @@ getMedian <- function(x) {
     if (isLengthAnEvenNumber(x)) {
         centerIndices <- c(centerIndices, centerIndices + 1)
     }
-    getMean(x[centerIndices]) 
+    getMean(x[centerIndices])
 }
 ```
 
 CCR#7 **Error Handling** [{{< fa circle-check size=1x >}}]{.green}
 
-## Summary of Clean Code Rules
+## Summary of clean code rules
 
-1.  **Naming**: Use descriptive and meaningful names for variables, functions,
-    and classes
-2.  **Formatting**: Adhere to consistent indentation, spacing, and bracketing to
-    make the code easy to read
-3.  **Simplicity**: Keep the code as simple and straightforward as possible,
-    avoiding unnecessary complexity
-4.  **Single Responsibility Principle (SRP)**: Each function should have a
-    single, well-defined purpose
-5.  **Don't Repeat Yourself (DRY)**: Avoid duplication of code, either by
-    reusing existing code or creating functions
+1.  **Naming**: Use descriptive and meaningful names for variables, functions, and classes
+2.  **Formatting**: Adhere to consistent indentation, spacing, and bracketing to make the code easy to read
+3.  **Simplicity**: Keep the code as simple and straightforward as possible, avoiding unnecessary complexity
+4.  **Single Responsibility Principle (SRP)**: Each function should have a single, well-defined purpose
+5.  **Don't Repeat Yourself (DRY)**: Avoid duplication of code, either by reusing existing code or creating functions
 
-## Summary of Clean Code Rules
+## Summary of clean code rules
 
-6.  **Comments**: Use comments to explain the purpose of code blocks and to
-    clarify complex logic
-7.  **Error Handling**: Include error handling code to gracefully handle
-    exceptions and unexpected situations
-8.  [{{< fa star size=1x >}}]{.blue} **Test-Driven Development (TDD)**: Write
-    tests for your code to ensure it behaves as expected and to catch bugs early
-9.  **Refactoring**: Regularly refactor your code to keep it clean, readable,
-    and maintainable
-10. [{{< fa star size=1x >}}]{.blue} **Code Review**: Have other team members
-    review your code to catch potential issues and improve its quality
+6.  **Comments**: Use comments to explain the purpose of code blocks and to clarify complex logic
+7.  **Error Handling**: Include error handling code to gracefully handle exceptions and unexpected situations
+8.  [{{< fa star size=1x >}}]{.blue} **Test-Driven Development (TDD)**: Write tests for your code to ensure it behaves as expected and to catch bugs early
+9.  **Refactoring**: Regularly refactor your code to keep it clean, readable, and maintainable
+10. [{{< fa star size=1x >}}]{.blue} **Code Review**: Have other team members review your code to catch potential issues and improve its quality
 
-## How to apply Clean Code Rules?
+## How to apply clean code rules?
 
 Recommended quality workflow for R packages:
 
 -   Follow the naming and styling guidelines (#1, #2)
--   Continuously write tests and optimize the code coverage with help of tools
-    (#7, #8)
+-   Continuously write tests and optimize the code coverage with help of tools (#7, #8)
 -   Document the package and functions (#6)
 -   Regularly refactor your code (#1 - #7, #9)
--   Publish your code on [GitHub](https://github.com) and invite colleagues to
-    contribute (#10)
+-   Publish your code on [GitHub](https://github.com) and invite colleagues to contribute (#10)
 
-# Package Testing
+# Package testing
 
 ::: clean-code-rule
 CCR#8: TDD
 :::
 
-![[Photo CC0 by ThisIsEngineering on
-pexels.com]{.copyright}](thumbnails/testing.jpg){fig-align="center"}
+![](thumbnails/testing.jpg){fig-align="center"}
 
-## Verification vs Validation
+## Verification vs validation
 
 ::: columns
 ::: {.column width="50%"}
@@ -379,7 +461,7 @@ Are we building the right product?
 :::
 :::
 
-## What are Unit Tests?
+## What are unit tests?
 
 -   Automated tests
 -   Record the expected output of a function using code
@@ -398,8 +480,7 @@ CCR#8: TDD
 -   Ensure that changes to the codebase do not break existing functionality
 -   Express the desired behavior in a way that a human can understand
 -   Help to identify and fix bugs early on in the development process
--   Save time and resources by catching issues before they become more difficult
-    and costly to fix
+-   Save time and resources by catching issues before they become more difficult and costly to fix
 
 ::: info-block
 ::: columns
@@ -415,31 +496,22 @@ Unit tests help to increase the reliability and maintainability of the code
 
 ## What other important test types exist?
 
--   **Integration Testing**: Test if different functions or scripts work
-    together as expected
--   **Performance Testing**: Analyze the performance of the implemented
-    functions and check whether they meet the requirements (UR/UX)
--   **Snapshot Testing**: Record the results in a separate human-readable file
-    and compare it to the output during the test; useful for large/complex
-    outputs and binary formats like plots
+-   **Integration Testing**: Test if different functions or scripts work together as expected
+-   **Performance Testing**: Analyze the performance of the implemented functions and check whether they meet the requirements (UR/UX)
+-   **Snapshot Testing**: Record the results in a separate human-readable file and compare it to the output during the test; useful for large/complex outputs and binary formats like plots
 
-# Testing in Practice
+# Testing in practice
 
-![[Photo CC0 by cottonbro studio on
-pexels.com]{.copyright}](thumbnails/coding_cottonbro-studio.jpg){fig-align="center"}
-
+![](thumbnails/coding_cottonbro-studio.jpg){fig-align="center"}
 
 ## How to realize testing with R?
 
 R package [testthat](https://cran.r-project.org/package=testthat)
 
 -   Popular testing framework for R that is easy to learn and use
--   Unit testing, integration testing, and [snapshot
-    testing](https://cran.r-project.org/web/packages/testthat/vignettes/snapshotting.html)
-    supported
--   Also performance testing, e.g., with help of
-    [microbenchmark](https://cran.r-project.org/package=microbenchmark) package
-    
+-   Unit testing, integration testing, and [snapshot testing](https://cran.r-project.org/web/packages/testthat/vignettes/snapshotting.html) supported
+-   Also performance testing, e.g., with help of [microbenchmark](https://cran.r-project.org/package=microbenchmark) package
+
 **Example**: unit test passed
 
 ```{r, echo = TRUE}
@@ -462,7 +534,7 @@ Error: getMedian(c(1, 3, 2)) not equal to 2.
 ## Investigating failed tests
 
 ```{r, echo = TRUE, eval = TRUE}
-#| code-line-numbers: "4,10,16-18"
+#| code-line-numbers: "2,4,9,12,14,15-19"
 #| style: font-size:0.9em!important;
 #' returns the mean of x
 getMean <- function(x, na.rm = TRUE) {
@@ -478,12 +550,12 @@ isLengthAnEvenNumber <- function(x) {
 getMedian <- function(x, na.rm = TRUE) {
     checkmate::assertNumeric(x)
     centerIndices <- ceiling(length(x[!is.na(x)]) / 2)
-    if(anyNA(x) & !na.rm){
+    if (anyNA(x) & !na.rm){
         centerIndices <- NA_real_
     } else if (isLengthAnEvenNumber(x)) {
         centerIndices <- c(centerIndices, centerIndices + 1)
     }
-    getMean(sort(x)[centerIndices]) 
+    getMean(sort(x)[centerIndices])
 }
 ```
 
@@ -496,7 +568,7 @@ expect_equal(getMean(c(1, 3, 2, NA)), 2)
 expect_equal(getMean(c(1, 3, 2, NA), na.rm = FALSE), NA_real_)
 ```
 
-## testthat Comparisons Functions (1/2)
+## testthat comparisons functions (1/2)
 
 ::: small
 
@@ -518,7 +590,7 @@ expect_equal(getMean(c(1, 3, 2, NA), na.rm = FALSE), NA_real_)
 | expect_named          | return a vector with (given) names?                                             |
 :::
 
-## testthat Comparisons Functions (2/2)
+## testthat comparisons functions (2/2)
 
 ::: small
 
@@ -542,19 +614,13 @@ expect_equal(getMean(c(1, 3, 2, NA), na.rm = FALSE), NA_real_)
 
 ## How to check the package quality?
 
--   [pkgbuild](https://cran.r-project.org/package=pkgbuild): Tools needed to
-    build R packages
--   [rcmdcheck](https://cran.r-project.org/package=rcmdcheck): Run [R CMD
-    check](https://r-pkgs.org/R-CMD-check.html) from R and capture results
--   [devtools](https://cran.r-project.org/package=devtools): Tools to make
-    developing R packages easier, e.g.,
-    [check()](https://rdrr.io/cran/devtools/man/check.html) automatically builds
-    and checks a source package, using all known best practices
+-   [pkgbuild](https://cran.r-project.org/package=pkgbuild): Tools needed to build R packages
+-   [rcmdcheck](https://cran.r-project.org/package=rcmdcheck): Run [R CMD check](https://r-pkgs.org/R-CMD-check.html) from R and capture results
+-   [devtools](https://cran.r-project.org/package=devtools): Tools to make developing R packages easier, e.g., [check()](https://rdrr.io/cran/devtools/man/check.html) automatically builds and checks a source package, using all known best practices
 
 ## How to improve the test coverage?
 
-[covr](https://cran.r-project.org/package=covr): Track and report code coverage
-for your package
+[covr](https://cran.r-project.org/package=covr): Track and report code coverage for your package
 
 ```{r, echo = TRUE, eval = FALSE}
 library(covr)
@@ -571,10 +637,10 @@ report(x)
 Let's assume we have added a generic function to cat a simulation result:
 
 ```{r, echo = TRUE, eval = FALSE}
-#' 
+#'
 #' @export
 #'
-cat.SimulationResult <- function(... , file = "", sep = " ", 
+cat.SimulationResult <- function(... , file = "", sep = " ",
         fill = FALSE, labels = NULL, append = FALSE) {
     args <- list(...)
 }
@@ -603,16 +669,15 @@ We can go into the details by clicking on a file name:
 
 ![](resources/covr_example_2.png)
 
-# Code Style
+# Code style
 
 ::: clean-code-rule
 CCR#2: Formatting
 :::
 
-![[Photo CC0 by Pavel Danilyuk on
-pexels.com]{.copyright}](thumbnails/styling.jpg){fig-align="center"}
+![](thumbnails/styling.jpg){fig-align="center"}
 
-## Why is Code Style important?
+## Why is code style important?
 
 ::: clean-code-rule
 CCR#2: Formatting
@@ -620,31 +685,23 @@ CCR#2: Formatting
 
 -   Make the code more readable, maintainable, and consistent
 -   Make it easier for others to understand and contribute to the codebase
--   Adhering to a consistent code style can reduce the number of errors and make
-    debugging simpler
--   "Good coding style is like correct punctuation: you can manage without it,
-    butitsuremakesthingseasiertoread." ([The tidyverse style
-    guide](https://style.tidyverse.org))
+-   Adhering to a consistent code style can reduce the number of errors and make debugging simpler
+-   "Good coding style is like correct punctuation: you can manage without it, butitsuremakesthingseasiertoread." ([The tidyverse style guide](https://style.tidyverse.org))
 
 ## How to optimize the code styling?
 
-Two popular R packages support the [tidyverse style
-guide](https://style.tidyverse.org):
+Two popular R packages support the [tidyverse style guide](https://style.tidyverse.org):
 
--   [styler](https://styler.r-lib.org): interactively restyle selected text,
-    files, or entire projects:
+-   [styler](https://styler.r-lib.org): interactively restyle selected text, files, or entire projects:
     -   [style_text](https://styler.r-lib.org/reference/style_text.html)
     -   [style_file](https://styler.r-lib.org/reference/style_file.html)
     -   [style_pkg](https://styler.r-lib.org/reference/style_pkg.html)
--   [lintr](https://github.com/jimhester/lintr): perform automated checks to
-    confirm that you conform to the style guide
+-   [lintr](https://github.com/jimhester/lintr): perform automated checks to confirm that you conform to the style guide
+-   [air](https://posit-dev.github.io/air/) : an R formatter that ensures whitespace, newlines, punctuation conform to a set of rules and standards
 
-The [devtools](https://devtools.r-lib.org) function
-[spell_check](https://devtools.r-lib.org/reference/spell_check.html) runs a
-spell check on text fields in the package description file, manual pages, and
-optionally vignettes.
+The [devtools](https://devtools.r-lib.org) function [spell_check](https://devtools.r-lib.org/reference/spell_check.html) runs a spell check on text fields in the package description file, manual pages, and optionally vignettes.
 
-## Code Styler in RStudio
+## Code styler in RStudio
 
 How to link the [styler](https://styler.r-lib.org)[^10] package to a keyboard shortcut:
 
@@ -668,8 +725,7 @@ How to link the [styler](https://styler.r-lib.org)[^10] package to a keyboard sh
 ```
 # Exercise
 
-![[Photo CC0 by Pixabay on
-pexels.com]{.copyright}](thumbnails/exercise.jpg){fig-align="center"}
+![](thumbnails/exercise.jpg){fig-align="center"}
 
 ## Please install the following packages before we moving on
 
@@ -683,44 +739,31 @@ install.packages(c("DT", "htmltools",
 ::: panel-tabset
 ## Task 1
 
-Take your local *simulatr* package project (see [previous
-excercise](03_workflow.html#/tasks)) and refactor it, i.e., apply the linked
-clean code rules:
+Take your package project and refactor it, i.e., apply the linked clean code rules:
 
 1.  Optimize naming manually (CCR#1)
-2.  Use the [styler](https://styler.r-lib.org) package to optimize the
-    formatting (CCR#2)
-3.  Check and correct where appropriate:
+1.  Use the [styler](https://styler.r-lib.org) package to optimize the formatting (CCR#2)
+1.  Check and correct where appropriate:
     -   Simplicity (CCR#3)
     -   Single Responsibility Principle (CCR#4)
     -   Don't Repeat Yourself (CCR#5)
 
 ## Task 2
 
-1.  Implement appropriate error handling (CCR#7) in the *simulatr* package
-2.  Add comments to explain the purpose of code blocks (CCR#6)
-    -   If it concerns exported functions use
-        [Roxygen2](https://roxygen2.r-lib.org/) notation
-3.  Check correct spelling with the
-    [devtools](https://cran.r-project.org/package=devtools) function
-    [spell_check()](https://devtools.r-lib.org/reference/spell_check.html)
+1.  Add comments to explain the purpose of code blocks (CCR#6)
+    -   If it concerns exported functions use [Roxygen2](https://roxygen2.r-lib.org/) notation
+1.  Check correct spelling with the [devtools](https://cran.r-project.org/package=devtools) function [spell_check()](https://devtools.r-lib.org/reference/spell_check.html)
 
 ## Task 3
 
-Apply CCR#8 to the *simulatr* package project:
+Apply CCR#8 to your package project:
 
 1.  Add unit tests
-2.  Optimize your test coverage with help of the [covr](https://covr.r-lib.org/)
-    functions
-    [package_coverage](https://www.rdocumentation.org/packages/covr/versions/3.6.1/topics/package_coverage)
-    and
-    [report](https://www.rdocumentation.org/packages/covr/versions/3.6.1/topics/report)
+1.  Optimize your test coverage with help of the [covr](https://covr.r-lib.org/) functions [package_coverage](https://www.rdocumentation.org/packages/covr/versions/3.6.1/topics/package_coverage) and [report](https://www.rdocumentation.org/packages/covr/versions/3.6.1/topics/report)
 
 ## Task 4
 
-Check if your package is ready for release with the
-[devtools](https://cran.r-project.org/package=devtools) function
-[check()](https://rdrr.io/cran/devtools/man/check.html)
+Check if your package is ready for release with the [devtools](https://cran.r-project.org/package=devtools) function [check()](https://rdrr.io/cran/devtools/man/check.html)
 :::
 
 # References
@@ -729,14 +772,17 @@ Check if your package is ready for release with the
     Taylor & Francis Inc. \[[Book](https://amzn.to/3Bk6elt)\]
 -   Martin, R. (2008). Clean Code: A Handbook of Agile Software Craftsmanship
     (1st Edition). Prentice Hall. \[[Book](https://amzn.to/3IKuSS4)\]
+-   Vaughan, D. & Henry, L. Air, an extremely fast R formatter.    \[[Blog](https://www.tidyverse.org/blog/2025/02/air/#installing-air)]
 
-# License information
 
-- Creators (initial authors): 
-  Friedrich Pahlke [`r fontawesome::fa("github")`](https://github.com/fpahlke/) [`r fontawesome::fa("linkedin")`](https://www.linkedin.com/in/pahlke/), 
-  Joe Zhu [`r fontawesome::fa("github")`](https://github.com/shajoezhu) [`r fontawesome::fa("linkedin")`](http://www.linkedin.com/in/joe-zhu-464b5818)
-- In the current version, changes were done by (later authors): 
-  Andrew Bean 
-  [`r fontawesome::fa("github")`](https://github.com/andrew-bean) 
-  [`r fontawesome::fa("linkedin")`](https://www.linkedin.com/in/andrew-bean-83539116/)
+# License information {.smaller}
+
+- Creators (initial authors):
+  Friedrich Pahlke [`r fontawesome::fa("github")`](https://github.com/fpahlke/) [`r fontawesome::fa("linkedin")`](https://www.linkedin.com/in/pahlke/),
+  Andrew Bean [`r fontawesome::fa("github")`](https://github.com/andrew-bean) [`r fontawesome::fa("linkedin")`](https://www.linkedin.com/in/andrew-bean-83539116/)
+- In the current version, changes were done by (later authors): TODO
+  Daniel Sabanés Bové
+  [`r fontawesome::fa("github")`](https://github.com/danielinteractive/)
+  [`r fontawesome::fa("linkedin")`](https://www.linkedin.com/in/danielsabanesbove/)
+
 {{< include _license_footer.qmd >}}
